@@ -4,7 +4,7 @@ import { defineConfig } from "vite";
 
 /*
  * Two pages: the site itself, and 404.html, which the Worker serves with a
- * 404 status for any path that isn't a file in dist/ (see infra/worker.tf).
+ * 404 status for any path that isn't a file in dist/ (see .tofu/worker.tf).
  */
 export default defineConfig({
   plugins: [react()],

@@ -35,7 +35,7 @@ The site needs no configuration.
 | `src/theme.ts`         | The MUI theme, light and dark, with Docqet's brand colors                              |
 | `public/`              | Served as is: favicons and the social preview image                                    |
 | `assets/logo/`         | Docqet's logo files, copied from its repository                                        |
-| `infra/`               | OpenTofu for the Worker, the domain and its DNS                                        |
+| `.tofu/`               | OpenTofu for the Worker, the domain and its DNS                                        |
 
 Each page is its own HTML entry in `vite.config.ts`, so the 404 page is a real
 file with a real status.
@@ -43,7 +43,7 @@ file with a real status.
 ## Deploy
 
 Every push to `main` deploys: after CI passes, `deploy.yml` builds the site
-and applies `infra/`, OpenTofu for everything on Cloudflare:
+and applies `.tofu/`, OpenTofu for everything on Cloudflare:
 
 - **The Worker**, `docqet-site`, serving `dist/` as static assets, with its
   security and caching headers. Its workers.dev address is turned off.
@@ -83,8 +83,8 @@ since the plan compares `dist/` with what's deployed:
 export CLOUDFLARE_API_TOKEN=...   # a token like tofu-docqet-site's
 export TF_VAR_account_id=...      # the Cloudflare account ID
 npm run build
-tofu -chdir=infra init
-tofu -chdir=infra plan
+tofu -chdir=.tofu init
+tofu -chdir=.tofu plan
 ```
 
 Don't apply locally; push to `main` so CI applies.
@@ -175,7 +175,7 @@ first apply only creates. If it fails because something now exists at the
 apex (an A, AAAA or CNAME record) delete it, since the custom domain brings
 its own. If a redirect rule was made in the dashboard, import the zone's
 redirect ruleset first:
-`tofu -chdir=infra import cloudflare_ruleset.redirects zones/<zone id>/<ruleset id>`.
+`tofu -chdir=.tofu import cloudflare_ruleset.redirects zones/<zone id>/<ruleset id>`.
 
 ## License
 

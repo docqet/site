@@ -1,6 +1,6 @@
 name: Deploy
 
-# Builds the site and applies infra/, which uploads it to the Worker along
+# Builds the site and applies .tofu/, which uploads it to the Worker along
 # with any change to the domain, DNS or zone settings.
 
 on:
@@ -64,8 +64,8 @@ jobs:
         with:
           tofu_version: 1.13.10
           tofu_wrapper: false
-      - run: tofu -chdir=infra init
-      - run: tofu -chdir=infra plan -out=tfplan -lock-timeout=10m
+      - run: tofu -chdir=.tofu init
+      - run: tofu -chdir=.tofu plan -out=tfplan -lock-timeout=10m
       # Nothing reviews a push to main before this applies it. So any plan
       # that deletes or replaces a resource stops here. To destroy on purpose,
       # run Deploy from the Actions tab with allow_destroy.
@@ -75,7 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           # Only resource addresses are printed, never values.
-          deletes=$(tofu -chdir=infra show -json tfplan \
+          deletes=$(tofu -chdir=.tofu show -json tfplan \
             | jq -r '.resource_changes[]? | select(.change.actions | index("delete")) | .address')
           [ -z "$deletes" ] && exit 0
           echo "This plan deletes or replaces:"
@@ -86,4 +86,4 @@ jobs:
             echo "::error::The plan destroys resources. Run Deploy from the Actions tab with allow_destroy to apply it."
             exit 1
           fi
-      - run: tofu -chdir=infra apply -lock-timeout=10m tfplan
+      - run: tofu -chdir=.tofu apply -lock-timeout=10m tfplan

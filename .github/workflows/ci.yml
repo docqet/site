@@ -82,9 +82,9 @@ jobs:
           # The wrapper captures command output into step outputs; off, so
           # nothing from tofu is kept anywhere but the log.
           tofu_wrapper: false
-      - run: tofu -chdir=infra fmt -check -diff
-      - run: tofu -chdir=infra init
-      - run: tofu -chdir=infra validate
+      - run: tofu -chdir=.tofu fmt -check -diff
+      - run: tofu -chdir=.tofu init
+      - run: tofu -chdir=.tofu validate
       # Read-only, so it doesn't take the state lock and never holds up an
       # apply.
-      - run: tofu -chdir=infra plan -lock=false
+      - run: tofu -chdir=.tofu plan -lock=false

@@ -14,7 +14,7 @@ docqet.io. `README.md` says how to run, build and deploy it.
   `public/` are copies of Docqet's `docs/assets/logo/`, and `src/theme.ts`
   follows Docqet's UI theme (`ui/src/theme.ts` there). Change them there
   first, then copy them here.
-- **`infra/` is OpenTofu** for everything on Cloudflare: the Worker, its
+- **`.tofu/` is OpenTofu** for everything on Cloudflare: the Worker, its
   assets and headers, the docqet.io custom domain, the www redirect, and zone
   settings. Change Cloudflare through it, never the dashboard. CI applies it
   on every push to `main`; never apply locally. Run `npm run build` before
