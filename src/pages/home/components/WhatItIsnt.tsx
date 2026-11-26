@@ -35,6 +35,7 @@ export function WhatItIsnt() {
           .
         </>
       }
+      tinted
     >
       <Grid container spacing={{ xs: 3, md: 4 }}>
         {NOT.map(({ title, body }) => (

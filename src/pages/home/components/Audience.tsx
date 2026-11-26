@@ -3,10 +3,8 @@ import GroupsOutlinedIcon from "@mui/icons-material/GroupsOutlined";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
-import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { links } from "../../../components/links";
 import { Section } from "./Section";
 
 const AUDIENCES = [
@@ -22,7 +20,7 @@ const AUDIENCES = [
   },
 ];
 
-/* Who Docqet is for, and how agents fit in. */
+/* Who Docqet is for. */
 export function Audience() {
   return (
     <Section
@@ -30,7 +28,6 @@ export function Audience() {
       overline="Who it's for"
       title="Anyone, technical or not, person or agent"
       lead="See what the software does and for whom, how stable each part is, what's left, and the code and tests behind each rule."
-      tinted
     >
       <Grid container spacing={2.5}>
         {AUDIENCES.map(({ Icon, title, body }) => (
@@ -51,13 +48,6 @@ export function Audience() {
           </Grid>
         ))}
       </Grid>
-      <Typography sx={{ color: "text.secondary", mt: 4, maxWidth: 760 }}>
-        Docqet works without agents. With them, its{" "}
-        <Link href={links.kit} color="primary">
-          agent kit
-        </Link>{" "}
-        has them read the rules before changing code and keep the docs current as they go. Nothing an agent writes counts until a person confirms it.
-      </Typography>
     </Section>
   );
 }

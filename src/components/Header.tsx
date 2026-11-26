@@ -28,15 +28,16 @@ export function Header() {
         <Link href="/" aria-label="Docqet home" underline="none" sx={{ display: "inline-flex", mr: "auto" }}>
           <Logo />
         </Link>
-        <Stack component="nav" aria-label="Main" direction="row" spacing={0.5} sx={{ display: { xs: "none", sm: "flex" } }}>
-          <Button color="inherit" href="/#how-it-works">
+        {/* On a phone only Docs shows, so the bar still fits beside the logo. */}
+        <Stack component="nav" aria-label="Main" direction="row" spacing={0.5}>
+          <Button color="inherit" href="/#how-it-works" sx={{ display: { xs: "none", sm: "inline-flex" } }}>
             How it works
           </Button>
-          <Button color="inherit" href={links.principles}>
-            Principles
+          <Button color="inherit" href="/#agents" sx={{ display: { xs: "none", sm: "inline-flex" } }}>
+            Agents
           </Button>
-          <Button color="inherit" href="/#try-it">
-            Try it
+          <Button color="inherit" href={links.docs}>
+            Docs
           </Button>
         </Stack>
         <Tooltip title="Docqet on GitHub">

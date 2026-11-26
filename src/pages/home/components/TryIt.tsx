@@ -1,4 +1,3 @@
-import Alert from "@mui/material/Alert";
 import Grid from "@mui/material/Grid";
 import Link from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
@@ -7,13 +6,15 @@ import { CodeBlock } from "../../../components/CodeBlock";
 import { links } from "../../../components/links";
 import { Section } from "./Section";
 
+/* A binary from go install has no UI built in, so the browser is left to the docs, which say how to get it. */
 const INSTALL = `go install github.com/docqet/docqet/cmd/docqet@latest
 
 docqet init --id my-app --name "My App"   # writes docqet.yaml
-docqet kit install                        # the agent kit
-docqet check                              # exit 1 on any problem`;
+docqet kit install                        # optional: the agent kit
+docqet check                              # exit 1 on any problem
+docqet show capability:<id>               # one doc, with what's worked out about it`;
 
-/* How to start, and the honest caveat that comes first. */
+/* How to start, and where to read on. */
 export function TryIt() {
   return (
     <Section id="try-it" overline="Try it" title="Add Docqet to a repository" lead="docqet is one Go program. Install it with Go 1.26 or later." tinted>
@@ -22,19 +23,18 @@ export function TryIt() {
           <CodeBlock code={INSTALL} copy />
         </Grid>
         <Grid size={{ xs: 12, md: 5 }}>
-          <Stack spacing={3}>
-            <Alert severity="warning" variant="outlined">
-              Docqet is a <strong>Prototype</strong>. Anything here, the format included, may change completely or be thrown away. Don&rsquo;t build on it yet.
-            </Alert>
+          <Stack spacing={2}>
             <Typography sx={{ color: "text.secondary" }}>
-              <Link href={links.installing} color="primary">
-                Installing
+              <Link href={links.docs} color="primary">
+                Read the docs
               </Link>{" "}
-              covers CI, and{" "}
+              for the rest, from writing your first docs to checking them in CI and seeing it all in your browser.
+            </Typography>
+            <Typography sx={{ color: "text.secondary" }}>
               <Link href={links.examples} color="primary">
-                the examples
+                The examples
               </Link>{" "}
-              are made-up projects to look at. Questions and ideas are welcome in{" "}
+              are made-up projects to look at, and questions and ideas are welcome in{" "}
               <Link href={links.community} color="primary">
                 the community
               </Link>

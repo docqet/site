@@ -7,6 +7,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
+import { IntentLoop } from "../../../components/graphics/IntentLoop";
 import { Section } from "./Section";
 
 const IDEAS = [
@@ -32,7 +33,7 @@ const IDEAS = [
   },
 ];
 
-/* What Docqet is: an open format and the tools that read it, in four ideas. */
+/* What Docqet is: an open format and the tools that read it, drawn as a loop and then in four ideas. */
 export function HowItWorks() {
   return (
     <Section
@@ -42,6 +43,9 @@ export function HowItWorks() {
       lead="Write down its capabilities, the rules they follow, the people they serve, how stable each one is, and the gaps and tradeoffs you know about. The tools that read it do the rest."
       tinted
     >
+      <Box sx={{ mx: "auto", mb: { xs: 5, md: 7 }, maxWidth: 960 }}>
+        <IntentLoop />
+      </Box>
       <Grid container spacing={2.5}>
         {IDEAS.map(({ Icon, title, body }) => (
           <Grid key={title} size={{ xs: 12, sm: 6, lg: 3 }}>

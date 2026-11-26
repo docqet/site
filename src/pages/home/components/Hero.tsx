@@ -2,21 +2,20 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Chip from "@mui/material/Chip";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { links } from "../../../components/links";
+import { Screenshot } from "../../../components/Screenshot";
+import { screenshots } from "../../../components/screenshots";
 
-/* The top of the home page: what Docqet is in a line, where it stands, and the two ways in. */
+/* The top of the home page: what Docqet is in a line, the two ways in, and what it looks like. */
 export function Hero() {
   return (
     <Box
       sx={(t) => ({
         position: "relative",
-        overflow: "hidden",
         pt: { xs: 8, md: 14 },
-        pb: { xs: 8, md: 12 },
         /* A field of dots behind the content that fades out toward the bottom, like the canvas in Docqet's UI. */
         "&::before": {
           content: '""',
@@ -24,12 +23,11 @@ export function Hero() {
           inset: 0,
           backgroundImage: `radial-gradient(${t.vars.palette.surface.dot} 1px, transparent 1px)`,
           backgroundSize: "22px 22px",
-          maskImage: "linear-gradient(to bottom, black 40%, transparent)",
+          maskImage: "linear-gradient(to bottom, black 30%, transparent 70%)",
         },
       })}
     >
       <Container maxWidth="md" sx={{ position: "relative", textAlign: "center" }}>
-        <Chip label="Prototype · Exploring" variant="outlined" size="small" sx={{ mb: 3, color: "text.secondary", borderColor: "surface.borderStrong" }} />
         <Typography variant="h1">
           Intent as{" "}
           <Box
@@ -52,13 +50,32 @@ export function Hero() {
           it.
         </Typography>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ justifyContent: "center", mt: 5 }}>
-          <Button variant="contained" size="large" href="#try-it" endIcon={<ArrowForwardIcon />}>
-            Try it
+          <Button variant="contained" size="large" href={`${links.docs}#getting-started`} endIcon={<ArrowForwardIcon />}>
+            Get started
           </Button>
           <Button variant="outlined" size="large" color="inherit" href={links.github} startIcon={<GitHubIcon />} sx={{ borderColor: "surface.borderStrong" }}>
             View on GitHub
           </Button>
         </Stack>
+      </Container>
+      {/*
+       * Docqet's UI, wider than the text. Its lower part fades into the page and
+       * runs on under the next section's heading, so the hero has no hard edge.
+       */}
+      <Container maxWidth="lg" sx={{ position: "relative", mt: { xs: 6, md: 9 }, mb: { xs: -4, md: -8 } }}>
+        <Box
+          aria-hidden
+          sx={(t) => ({
+            position: "absolute",
+            inset: "8% 10% 30%",
+            background: `radial-gradient(closest-side, ${t.vars.palette.primary.main}, transparent)`,
+            opacity: 0.18,
+            filter: "blur(48px)",
+          })}
+        />
+        <Box sx={{ position: "relative", maskImage: "linear-gradient(to bottom, black 62%, transparent 98%)" }}>
+          <Screenshot shot={screenshots.overview} eager />
+        </Box>
       </Container>
     </Box>
   );

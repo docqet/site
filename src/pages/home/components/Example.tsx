@@ -1,8 +1,11 @@
+import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Link from "@mui/material/Link";
 import Typography from "@mui/material/Typography";
 import { CodeBlock } from "../../../components/CodeBlock";
 import { links } from "../../../components/links";
+import { Screenshot } from "../../../components/Screenshot";
+import { screenshots } from "../../../components/screenshots";
 import { Section } from "./Section";
 
 /* From examples/hotel-bookings in Docqet's repository, a made-up project, kept as it is there. */
@@ -42,7 +45,7 @@ const TEST = `Feature: Room booking
 
 const ANNOTATION = /docqet:\w+ \S+/;
 
-/* What it looks like in a repository: one rule, the code that implements it, and the test that verifies it. */
+/* What it looks like in a repository, one rule, the code that implements it, and the test that verifies it, then the same rule in Docqet's UI. */
 export function Example() {
   return (
     <Section
@@ -77,6 +80,12 @@ export function Example() {
           <CodeBlock title="features/booking.feature" code={TEST} highlight={ANNOTATION} />
         </Grid>
       </Grid>
+      <Box component="figure" sx={{ m: 0, mt: { xs: 6, md: 9 } }}>
+        <Typography component="figcaption" variant="subtitle1" sx={{ color: "text.secondary", mb: 3, maxWidth: 680 }}>
+          &hellip;and what everyone else sees: the rule in plain words, with the code and tests that keep it.
+        </Typography>
+        <Screenshot shot={screenshots.rule} />
+      </Box>
     </Section>
   );
 }
