@@ -27,18 +27,46 @@ The site needs no configuration.
 
 ## Layout
 
-| Path                   | Holds                                                                                  |
-| ---------------------- | -------------------------------------------------------------------------------------- |
-| `src/pages/home/`      | The home page, one component per section in `components/`                              |
-| `src/pages/not-found/` | The page served, with a 404, for any path that isn't a file                            |
-| `src/components/`      | What every page shares: header, footer, logo, code blocks, and the links out to Docqet |
-| `src/theme.ts`         | The MUI theme, light and dark, with Docqet's brand colors                              |
-| `public/`              | Served as is: favicons and the social preview image                                    |
-| `assets/logo/`         | Docqet's logo files, copied from its repository                                        |
-| `.tofu/`               | OpenTofu for the Worker, the domain and its DNS                                        |
+| Path                       | Holds                                                                                  |
+| -------------------------- | -------------------------------------------------------------------------------------- |
+| `src/pages/home/`          | The home page, one component per section in `components/`                              |
+| `src/pages/docs/`          | The docs page, one component per section in `sections/`, condensed from Docqet's docs  |
+| `src/pages/not-found/`     | The page served, with a 404, for any path that isn't a file                            |
+| `src/components/`          | What every page shares: header, footer, logo, code blocks, and the links out to Docqet |
+| `src/components/graphics/` | Illustrations drawn in SVG from the theme, so they follow light and dark               |
+| `src/assets/screenshots/`  | Docqet's UI showing the hotel examples, in light and dark                              |
+| `src/theme.ts`             | The MUI theme, light and dark, with Docqet's brand colors                              |
+| `public/`                  | Served as is: favicons and the social preview image                                    |
+| `assets/logo/`             | Docqet's logo files, copied from its repository                                        |
+| `.tofu/`                   | OpenTofu for the Worker, the domain and its DNS                                        |
 
 Each page is its own HTML entry in `vite.config.ts`, so the 404 page is a real
 file with a real status.
+
+## Retaking screenshots
+
+The screenshots are Docqet's UI showing only its made-up hotel examples. From
+`../docqet`, build the UI and a binary, and serve the hotel projects from a
+throwaway database:
+
+```sh
+(cd ui && npm ci && npm run build)
+go build -o /tmp/docqet ./cmd/docqet
+DATABASE_PATH=/tmp/docqet.db /tmp/docqet migrate
+DATABASE_PATH=/tmp/docqet.db /tmp/docqet serve &      # localhost:8080
+sha=$(git rev-parse HEAD); at=$(git show -s --format=%cI HEAD)
+for p in hotel-bookings hotel-billing; do
+  jq -c --arg at "$at" '{parents: [], committedAt: $at, trailers: [], state: .}' examples/$p/.docqet/state.json |
+    curl -sf -X PUT -H 'Content-Type: application/json' --data-binary @- localhost:8080/api/v1/projects/$p/commits/$sha
+done
+```
+
+Take each page in `src/components/screenshots.ts` at 1440×900 and a device
+scale of 2, once with the light scheme and once with the dark (set
+`localStorage["mui-mode"]` and emulate `prefers-color-scheme`), with the same
+crop for both. Save them as WebP, quality about 82, as
+`src/assets/screenshots/<name>-light.webp` and `<name>-dark.webp`, and update
+their sizes in `screenshots.ts`.
 
 ## Deploy
 

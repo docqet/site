@@ -6,10 +6,20 @@ docqet.io. `README.md` says how to run, build and deploy it.
 - **Docqet's own repository is the source of truth** for what Docqet is and
   how it works: github.com/docqet/docqet, checked out beside this one at
   `../docqet`. Say what its README and docs say, and don't claim what they
-  don't. Link to its docs rather than copying them here.
-- **The examples on the home page are real.** The code in
-  `src/pages/home/components/Example.tsx` is copied from Docqet's
-  `examples/hotel-bookings`: when that changes, change it here too.
+  don't. Mention only commands that are built.
+- **The docs page condenses Docqet's docs.** `src/pages/docs/` copies what a
+  user needs from Docqet's repository into one page, an accepted tradeoff for
+  being easy to read. Each section's comment names the files it comes from:
+  when those change, change the section too, and link to them for the detail.
+- **The examples are real.** The code in
+  `src/pages/home/components/Example.tsx`, the `docqet touches` output in
+  `Agents.tsx`, and the pull request in `src/components/graphics/` come from
+  Docqet's `examples/hotel-bookings`: when that changes, change them here too.
+- **The screenshots are Docqet's UI showing the hotel examples**, in light and
+  dark, in `src/assets/screenshots/`. Use only the hotel examples. `README.md`
+  says how to retake them; retake them when the UI changes noticeably.
+- **No status banners.** Docqet's stability level is stated in its repository,
+  not on the site. "Prototype" appears here only as the name of a level.
 - **The brand comes from Docqet.** `assets/logo/` and the favicons in
   `public/` are copies of Docqet's `docs/assets/logo/`, and `src/theme.ts`
   follows Docqet's UI theme (`ui/src/theme.ts` there). Change them there
