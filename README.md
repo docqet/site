@@ -146,14 +146,17 @@ granted `account-api-tokens.write`), so make it in the dashboard: Manage
 Account → Account API Tokens → Create Token → Custom token, named
 `tofu-docqet-site`, with:
 
-| Scope                         | Permissions                                                                              |
-| ----------------------------- | ---------------------------------------------------------------------------------------- |
-| Account                       | Workers Scripts: Edit                                                                    |
-| Zone, specific zone docqet.io | Zone: Read, Zone Settings: Edit, DNS: Edit, Workers Routes: Edit, Dynamic Redirect: Edit |
+| Scope                          | Permissions                                                                                   |
+| ------------------------------ | --------------------------------------------------------------------------------------------- |
+| Account → Workers, all Workers | Admin                                                                                         |
+| Zone, specific zone docqet.io  | Zone: Read, Zone Settings: Edit, DNS: Edit, Workers Routes: Edit, Dynamic URL Redirects: Edit |
 
-It can edit every Worker on the account, since Cloudflare has no narrower
-Workers permission. Copy the token, then paste it at this prompt, so it's
-never on screen or in a shell's history:
+Workers needs Admin, not Editor: Editor can't create or delete a Worker, and
+the asset upload only accepts Admin. It has to be for all Workers, since a
+per-Worker role can't be granted before the Worker exists and custom domains
+don't support per-Worker roles yet, so the token can manage every Worker on
+the account. Don't use the legacy Workers Scripts permission. Copy the token,
+then paste it at this prompt, so it's never on screen or in a shell's history:
 
 ```sh
 gh secret set CLOUDFLARE_TOFU_TOKEN --org docqet --visibility selected --repos site
