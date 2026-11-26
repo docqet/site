@@ -31,7 +31,7 @@ export function Hero() {
       <Container maxWidth="md" sx={{ position: "relative", textAlign: "center" }}>
         <Chip label="Prototype · Exploring" variant="outlined" size="small" sx={{ mb: 3, color: "text.secondary", borderColor: "surface.borderStrong" }} />
         <Typography variant="h1">
-          See the{" "}
+          Intent as{" "}
           <Box
             component="span"
             sx={(t) => ({
@@ -41,11 +41,13 @@ export function Hero() {
               color: "transparent",
             })}
           >
-            true state
-          </Box>{" "}
-          of your software
+            Code.
+          </Box>
         </Typography>
-        <Typography variant="subtitle1" component="p" sx={{ color: "text.secondary", mt: 3, mx: "auto", maxWidth: 620, fontSize: { md: "1.25rem" } }}>
+        <Typography variant="subtitle1" component="p" sx={{ mt: 3, fontWeight: 600, fontSize: { xs: "1.25rem", md: "1.5rem" }, lineHeight: 1.4 }}>
+          Say what it&apos;s for. See where it stands. Know what&apos;s left.
+        </Typography>
+        <Typography variant="subtitle1" component="p" sx={{ color: "text.secondary", mt: 2, mx: "auto", maxWidth: 620, fontSize: { md: "1.25rem" } }}>
           What your software is meant to do, written beside the code, linked to the evidence of what it actually does, and readable by everyone with a stake in
           it.
         </Typography>
