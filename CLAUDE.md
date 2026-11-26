@@ -16,9 +16,10 @@ docqet.io. `README.md` says how to run, build and deploy it.
   first, then copy them here.
 - **`infra/` is OpenTofu** for everything on Cloudflare: the Worker, its
   assets and headers, the docqet.io custom domain, the www redirect, and zone
-  settings. Change Cloudflare through it, never the dashboard. Run
-  `npm run build` before `tofu plan`, since the assets come from `dist/`, and
-  `tofu fmt` and `tofu validate` after changing it.
+  settings. Change Cloudflare through it, never the dashboard. CI applies it
+  on every push to `main`; never apply locally. Run `npm run build` before
+  `tofu plan`, since the assets come from `dist/`, and `tofu fmt` and
+  `tofu validate` after changing it.
 - Run `npm run lint`, `npm run format:check` and `npm run build` before
   committing, and check changed pages in light and dark mode and on a phone.
 

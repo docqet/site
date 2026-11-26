@@ -1,0 +1,89 @@
+name: Deploy
+
+# Builds the site and applies infra/, which uploads it to the Worker along
+# with any change to the domain, DNS or zone settings.
+
+on:
+  # Runs after CI finishes on main, rather than in parallel with it, so a
+  # broken main never gets deployed.
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit SHA to deploy (defaults to the checked-out ref)
+        required: false
+      allow_destroy:
+        description: Let OpenTofu apply a plan that destroys or replaces resources
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write # Workload Identity Federation, for the state bucket
+
+jobs:
+  deploy:
+    name: Deploy to docqet.io
+    runs-on: ubuntu-latest
+    # Only after CI passes, and only from main, never from a branch picked in
+    # the Actions tab.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    # One apply at a time; a running apply is never cancelled. GCS's state
+    # lock backs this up.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://docqet.io
+    env:
+      TF_IN_AUTOMATION: "true"
+      TF_INPUT: "false"
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_TOFU_TOKEN }}
+      TF_VAR_account_id: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || inputs.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - uses: opentofu/setup-opentofu@v2
+        with:
+          tofu_version: 1.13.10
+          tofu_wrapper: false
+      - run: tofu -chdir=infra init
+      - run: tofu -chdir=infra plan -out=tfplan -lock-timeout=10m
+      # Nothing reviews a push to main before this applies it. So any plan
+      # that deletes or replaces a resource stops here. To destroy on purpose,
+      # run Deploy from the Actions tab with allow_destroy.
+      - name: Refuse to destroy
+        env:
+          ALLOW_DESTROY: ${{ inputs.allow_destroy }}
+        run: |
+          set -euo pipefail
+          # Only resource addresses are printed, never values.
+          deletes=$(tofu -chdir=infra show -json tfplan \
+            | jq -r '.resource_changes[]? | select(.change.actions | index("delete")) | .address')
+          [ -z "$deletes" ] && exit 0
+          echo "This plan deletes or replaces:"
+          printf '  %s\n' $deletes
+          if [ "$ALLOW_DESTROY" = "true" ]; then
+            echo "allow_destroy is set; applying."
+          else
+            echo "::error::The plan destroys resources. Run Deploy from the Actions tab with allow_destroy to apply it."
+            exit 1
+          fi
+      - run: tofu -chdir=infra apply -lock-timeout=10m tfplan

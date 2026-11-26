@@ -3,7 +3,7 @@
 The marketing and informational site for [Docqet](https://github.com/docqet/docqet),
 served at [docqet.io](https://docqet.io). React and MUI, built by Vite into
 static files, served by a Cloudflare Worker that OpenTofu deploys along with
-the domain's DNS and settings.
+the domain's DNS and settings, from CI on every push to `main`.
 
 ## Develop
 
@@ -42,7 +42,8 @@ file with a real status.
 
 ## Deploy
 
-`infra/` holds everything on Cloudflare:
+Every push to `main` deploys: after CI passes, `deploy.yml` builds the site
+and applies `infra/`, OpenTofu for everything on Cloudflare:
 
 - **The Worker**, `docqet-site`, serving `dist/` as static assets, with its
   security and caching headers. Its workers.dev address is turned off.
@@ -52,55 +53,129 @@ file with a real status.
   apex, keeping the path and query.
 - **Zone settings**: HTTPS only, TLS 1.2 or later.
 
-Needs [OpenTofu](https://opentofu.org/docs/intro/install/) 1.10 or later.
-Build first, since the assets are uploaded from `dist/`:
+On a pull request, CI's `OpenTofu plan` job is the review for infrastructure
+changes: read its plan before merging. The deploy refuses any plan that
+deletes or replaces a resource; to apply one on purpose, run Deploy from the
+Actions tab on `main` with `allow_destroy`.
+
+State is in the Google Cloud Storage bucket `docqet-site-tofu-state` (project
+`exalynt`), prefix `site`. It's versioned, and GCS locks it during a plan or
+apply. CI signs in to Google Cloud with Workload Identity Federation: GitHub's
+OIDC token is exchanged for the `tofu-docqet-site` service account, which can
+read and write objects in that bucket and nothing else. No Google key is
+stored anywhere.
+
+### Repository configuration
+
+| Kind         | Name                                                    | Purpose                                                                                                              |
+| ------------ | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Org secret   | `CLOUDFLARE_TOFU_TOKEN`                                 | Cloudflare account token `tofu-docqet-site`, shared with this repo only. See [Cloudflare token](#3-cloudflare-token) |
+| Org variable | `CLOUDFLARE_ACCOUNT_ID`                                 | The Cloudflare account that owns docqet.io                                                                           |
+| Variable     | `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT` | Workload Identity Federation for the state bucket                                                                    |
+
+### Planning locally
+
+Needs [OpenTofu](https://opentofu.org/docs/intro/install/) 1.13, and
+`gcloud auth application-default login` for the state bucket. Build first,
+since the plan compares `dist/` with what's deployed:
 
 ```sh
+export CLOUDFLARE_API_TOKEN=...   # a token like tofu-docqet-site's
+export TF_VAR_account_id=...      # the Cloudflare account ID
 npm run build
-cd infra
-tofu init
-tofu plan
-tofu apply
+tofu -chdir=infra init
+tofu -chdir=infra plan
 ```
 
-### Environment
+Don't apply locally; push to `main` so CI applies.
 
-| Variable                                     | Is                                                                           |
-| -------------------------------------------- | ---------------------------------------------------------------------------- |
-| `CLOUDFLARE_API_TOKEN`                       | A Cloudflare API token with the permissions below                            |
-| `TF_VAR_account_id`                          | The Cloudflare account ID that owns docqet.io                                |
-| `AWS_ENDPOINT_URL_S3`                        | The state bucket's endpoint: `https://<account id>.r2.cloudflarestorage.com` |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | An R2 API token's keys, with Object Read & Write on the state bucket         |
+### First deploy
 
-None have defaults. The API token needs:
+These steps are only needed once, or to rebuild from nothing. You need
+`gcloud`, `cf`, `gh` and `jq`. Every secret goes from the command that creates
+it straight into `gh secret set`, and is never printed.
 
-- Account: **Workers Scripts: Edit**
-- Zone (docqet.io): **Zone: Read**, **Zone Settings: Edit**, **DNS: Edit**,
-  **Workers Routes: Edit**, **Single Redirect: Edit**
+#### 1. Google Cloud: state bucket and CI sign-in
 
-### The first time
-
-The state lives in an R2 bucket, `docqet-tofu-state`, on the same account.
-Create it once, before the first `tofu init`, in the dashboard or with:
+The `github` Workload Identity pool already exists (Exalynt's monitoring repo
+made it).
 
 ```sh
-npx wrangler r2 bucket create docqet-tofu-state
+PROJECT_ID=exalynt
+REPO=docqet/site
+BUCKET=docqet-site-tofu-state
+SA=tofu-docqet-site
+SA_EMAIL="$SA@$PROJECT_ID.iam.gserviceaccount.com"
+PROJECT_NUMBER=$(gcloud projects describe "$PROJECT_ID" --format='value(projectNumber)')
+
+gcloud storage buckets create "gs://$BUCKET" --project="$PROJECT_ID" \
+    --default-storage-class=STANDARD --location=US-CENTRAL1 \
+    --uniform-bucket-level-access --public-access-prevention
+gcloud storage buckets update "gs://$BUCKET" --update-labels=environment=production --versioning
+
+gcloud iam service-accounts create "$SA" --project="$PROJECT_ID" --display-name="OpenTofu for $REPO"
+sleep 15
+gcloud storage buckets add-iam-policy-binding "gs://$BUCKET" \
+    --member="serviceAccount:$SA_EMAIL" --role=roles/storage.objectAdmin
+
+gcloud iam workload-identity-pools providers create-oidc docqet-site --project="$PROJECT_ID" \
+    --location=global --workload-identity-pool=github \
+    --issuer-uri=https://token.actions.githubusercontent.com \
+    --attribute-mapping=google.subject=assertion.sub,attribute.repository=assertion.repository \
+    --attribute-condition="assertion.repository == '$REPO'"
+gcloud iam service-accounts add-iam-policy-binding "$SA_EMAIL" --project="$PROJECT_ID" \
+    --role=roles/iam.workloadIdentityUser \
+    --member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/attribute.repository/$REPO"
+
+gh variable set GCP_WORKLOAD_IDENTITY_PROVIDER --repo "$REPO" \
+    --body "projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/providers/docqet-site"
+gh variable set GCP_SERVICE_ACCOUNT --repo "$REPO" --body "$SA_EMAIL"
 ```
 
-Then create the R2 API token for the variables above, under R2 → Manage API
-tokens.
+#### 2. Cloudflare account ID
 
-Two things in the zone can make the first apply fail:
+```sh
+gh variable set CLOUDFLARE_ACCOUNT_ID --org docqet --visibility all --body <account id>
+```
 
-- **A record already at the apex**, such as a parking page's A or CNAME.
-  Delete it: the custom domain brings its own.
-- **A redirect ruleset already in the zone**, made in the dashboard (Rules →
-  Redirect Rules). A zone has only one, so import it and let `tofu apply`
-  replace its rules:
+#### 3. Cloudflare token
 
-  ```sh
-  tofu import cloudflare_ruleset.redirects zones/<zone id>/<ruleset id>
-  ```
+An account token, owned by the Cloudflare account rather than a person, so it
+keeps working whoever leaves. Creating one needs `cf` logged in with the
+`account-api-tokens.write` scope. It can edit every Worker on the account,
+since Cloudflare has no narrower Workers permission, and on docqet.io only:
+read the zone, and edit its settings, DNS, Worker routes and redirects.
+
+```sh
+set -o pipefail
+export CLOUDFLARE_ACCOUNT_ID=<account id>
+ZONE_ID=3d5f6f1b1679337198ff2225f02be9c9   # docqet.io
+pg() { cf accounts tokens permission-groups list --name "$1" | jq -er '.[0].id'; }
+POLICIES=$(jq -nc \
+  --arg account "com.cloudflare.api.account.$CLOUDFLARE_ACCOUNT_ID" \
+  --arg zone "com.cloudflare.api.account.zone.$ZONE_ID" \
+  --arg w "$(pg 'Workers Scripts Write')" \
+  --arg a "$(pg 'Zone Read')" --arg b "$(pg 'Zone Settings Write')" --arg c "$(pg 'DNS Write')" \
+  --arg d "$(pg 'Workers Routes Write')" --arg e "$(pg 'Dynamic URL Redirects Write')" \
+  '[{effect: "allow", resources: {($account): "*"}, permission_groups: [{id: $w}]},
+    {effect: "allow", resources: {($zone): "*"}, permission_groups: [{id: $a}, {id: $b}, {id: $c}, {id: $d}, {id: $e}]}]')
+
+cf accounts tokens create --name tofu-docqet-site --policies "$POLICIES" --dry-run
+
+cf accounts tokens create --name tofu-docqet-site --policies "$POLICIES" 2>/dev/null \
+  | jq -er '.value' 2>/dev/null \
+  | gh secret set CLOUDFLARE_TOFU_TOKEN --org docqet --visibility selected --repos site >/dev/null 2>&1 \
+  && echo "CLOUDFLARE_TOFU_TOKEN set" || echo "creating or setting CLOUDFLARE_TOFU_TOKEN failed"
+```
+
+#### 4. Push
+
+The zone had no records and no redirect rules when this was written, so the
+first apply only creates. If it fails because something now exists at the
+apex (an A, AAAA or CNAME record) delete it, since the custom domain brings
+its own. If a redirect rule was made in the dashboard, import the zone's
+redirect ruleset first:
+`tofu -chdir=infra import cloudflare_ruleset.redirects zones/<zone id>/<ruleset id>`.
 
 ## License
 
