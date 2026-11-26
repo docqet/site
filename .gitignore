@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# OpenTofu's working files. The lock file, .terraform.lock.hcl, is kept.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# Snapshots, screenshots and console logs the Playwright MCP server writes.
+.playwright-mcp/
