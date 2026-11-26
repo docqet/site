@@ -127,45 +127,36 @@ gcloud iam service-accounts add-iam-policy-binding "$SA_EMAIL" --project="$PROJE
     --role=roles/iam.workloadIdentityUser \
     --member="principalSet://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/attribute.repository/$REPO"
 
-gh variable set GCP_WORKLOAD_IDENTITY_PROVIDER --repo "$REPO" \
-    --body "projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/providers/docqet-site"
-gh variable set GCP_SERVICE_ACCOUNT --repo "$REPO" --body "$SA_EMAIL"
+gh api -X POST "repos/$REPO/actions/variables" -f name=GCP_WORKLOAD_IDENTITY_PROVIDER \
+    -f value="projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/github/providers/docqet-site"
+gh api -X POST "repos/$REPO/actions/variables" -f name=GCP_SERVICE_ACCOUNT -f value="$SA_EMAIL"
 ```
 
 #### 2. Cloudflare account ID
 
 ```sh
-gh variable set CLOUDFLARE_ACCOUNT_ID --org docqet --visibility all --body <account id>
+gh api -X POST orgs/docqet/actions/variables -f name=CLOUDFLARE_ACCOUNT_ID -f value=<account id> -f visibility=all
 ```
 
 #### 3. Cloudflare token
 
 An account token, owned by the Cloudflare account rather than a person, so it
-keeps working whoever leaves. Creating one needs `cf` logged in with the
-`account-api-tokens.write` scope. It can edit every Worker on the account,
-since Cloudflare has no narrower Workers permission, and on docqet.io only:
-read the zone, and edit its settings, DNS, Worker routes and redirects.
+keeps working whoever leaves. `cf` can't create one (its OAuth login can't be
+granted `account-api-tokens.write`), so make it in the dashboard: Manage
+Account → Account API Tokens → Create Token → Custom token, named
+`tofu-docqet-site`, with:
+
+| Scope                         | Permissions                                                                              |
+| ----------------------------- | ---------------------------------------------------------------------------------------- |
+| Account                       | Workers Scripts: Edit                                                                    |
+| Zone, specific zone docqet.io | Zone: Read, Zone Settings: Edit, DNS: Edit, Workers Routes: Edit, Dynamic Redirect: Edit |
+
+It can edit every Worker on the account, since Cloudflare has no narrower
+Workers permission. Copy the token, then paste it at this prompt, so it's
+never on screen or in a shell's history:
 
 ```sh
-set -o pipefail
-export CLOUDFLARE_ACCOUNT_ID=<account id>
-ZONE_ID=3d5f6f1b1679337198ff2225f02be9c9   # docqet.io
-pg() { cf accounts tokens permission-groups list --name "$1" | jq -er '.[0].id'; }
-POLICIES=$(jq -nc \
-  --arg account "com.cloudflare.api.account.$CLOUDFLARE_ACCOUNT_ID" \
-  --arg zone "com.cloudflare.api.account.zone.$ZONE_ID" \
-  --arg w "$(pg 'Workers Scripts Write')" \
-  --arg a "$(pg 'Zone Read')" --arg b "$(pg 'Zone Settings Write')" --arg c "$(pg 'DNS Write')" \
-  --arg d "$(pg 'Workers Routes Write')" --arg e "$(pg 'Dynamic URL Redirects Write')" \
-  '[{effect: "allow", resources: {($account): "*"}, permission_groups: [{id: $w}]},
-    {effect: "allow", resources: {($zone): "*"}, permission_groups: [{id: $a}, {id: $b}, {id: $c}, {id: $d}, {id: $e}]}]')
-
-cf accounts tokens create --name tofu-docqet-site --policies "$POLICIES" --dry-run
-
-cf accounts tokens create --name tofu-docqet-site --policies "$POLICIES" 2>/dev/null \
-  | jq -er '.value' 2>/dev/null \
-  | gh secret set CLOUDFLARE_TOFU_TOKEN --org docqet --visibility selected --repos site >/dev/null 2>&1 \
-  && echo "CLOUDFLARE_TOFU_TOKEN set" || echo "creating or setting CLOUDFLARE_TOFU_TOKEN failed"
+gh secret set CLOUDFLARE_TOFU_TOKEN --org docqet --visibility selected --repos site
 ```
 
 #### 4. Push
