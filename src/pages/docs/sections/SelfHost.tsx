@@ -58,8 +58,9 @@ export function SelfHost({ id, title }: SectionProps) {
       </P>
       <CodeBlock code={RUN} copy />
       <P>
-        Or run the image, <code>ghcr.io/docqet/docqet</code>, which always has the UI built in. It runs <code>docqet serve</code> unless told to run another
-        command. Migrate first, as Docqet&rsquo;s <code>compose.yml</code> does:
+        Or run the image, <code>ghcr.io/docqet/docqet</code>, which always has the UI built in. A binary from <code>go install</code> doesn&rsquo;t, so it
+        serves only the API. The image runs <code>docqet serve</code> unless told to run another command. Migrate first, as Docqet&rsquo;s{" "}
+        <code>compose.yml</code> does:
       </P>
       <CodeBlock code={DOCKER} copy />
       <DocTable

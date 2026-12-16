@@ -35,8 +35,8 @@ const POINTS: { Icon: typeof GavelOutlinedIcon; title: string; body: ReactNode }
         <Link href={links.image} color="primary">
           <code>ghcr.io/docqet/docqet</code>
         </Link>{" "}
-        image, runs a server for your team, and <code>docqet ui</code> shows one project on your own machine. It has no sign-in yet, so run it where only your
-        team can reach it.{" "}
+        image, runs a server for your team. Run the same image on your own machine, and <code>docqet preview</code> shows your work on it before it&rsquo;s
+        merged. The server has no sign-in yet, so run it where only your team can reach it.{" "}
         <Link href={`${links.docs}#self-host`} color="primary">
           How to run it
         </Link>

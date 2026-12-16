@@ -70,8 +70,8 @@ export function GettingStarted({ id, title }: SectionProps) {
             <strong>Check it.</strong> <code>docqet check</code> reports any problem in the docs, with its file and line.
           </>,
           <>
-            <strong>See it</strong>, in the terminal or the browser. <code>docqet ui</code> needs a binary with the UI built in (see{" "}
-            <Link href="#ui">Seeing it</Link>).
+            <strong>See it</strong>, in the terminal or the browser. <code>docqet preview</code> shows it in the browser, on a server you run on your own
+            machine (see <Link href="#ui">Seeing it</Link>).
           </>,
         ]}
       />

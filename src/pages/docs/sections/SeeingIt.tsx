@@ -1,6 +1,7 @@
 /*
- * Condensed from Docqet's ui/README.md, with what docqet ui needs from
- * docs/installing.md, docs/developing.md and internal/commands/ui.go.
+ * Condensed from Docqet's ui/README.md, with previewing from
+ * docs/installing.md ("See it in your browser") and cmd/docqet/README.md
+ * (docqet preview).
  */
 import Link from "@mui/material/Link";
 import { CodeBlock } from "../../../components/CodeBlock";
@@ -10,8 +11,10 @@ import { DocSection, P, Points, SubHeading } from "../components/DocSection";
 import type { SectionProps } from "../toc";
 import { DocTable } from "../components/DocTable";
 
-const UI = `docqet index   # write .docqet/state.json; run it again, then reload, to see a change
-docqet ui      # http://127.0.0.1:4100`;
+const SERVER = `docker run -d --name docqet -p 127.0.0.1:8080:8080 -e MIGRATE=true ghcr.io/docqet/docqet`;
+
+const PREVIEW = `docqet preview               # at http://localhost:8080
+docqet preview --port 8090   # on another port`;
 
 const VIEWS: [string, string][] = [
   ["Overview", "How is it doing? Maturity, readiness and what it still needs, who it's least ready for, where each domain stands, the riskiest gaps"],
@@ -31,20 +34,25 @@ export function SeeingIt({ id, title }: SectionProps) {
     <DocSection
       id={id}
       title={title}
-      lead="docqet ui shows a project in the same UI the server serves, on your own machine."
+      lead="docqet preview shows your work, committed or not, the way your team's server will show it, on your own machine."
       more={[
         { label: "UI", path: "ui/README.md" },
-        { label: "Developing: viewing a project locally", path: "docs/developing.md#viewing-a-project-locally" },
+        { label: "Installing: see it in your browser", path: "docs/installing.md#see-it-in-your-browser" },
+        { label: "docqet preview", path: "cmd/docqet/README.md#docqet-preview" },
       ]}
     >
-      <CodeBlock code={UI} copy />
+      <P>
+        Start the server once, with <Link href="https://docs.docker.com/get-docker/">Docker</Link>, and leave it running:
+      </P>
+      <CodeBlock code={SERVER} copy />
+      <P>Then, in your project, send it your work, again after each change, and reload the page:</P>
+      <CodeBlock code={PREVIEW} copy />
       <Points
         items={[
-          "It's only reachable from your machine: it listens on 127.0.0.1, needs no sign-in, and can't be told to listen anywhere else.",
-          "It shows one project, as docqet index last wrote it, and only reads.",
+          "It sends the working tree, uncommitted changes included, and only ever to your own machine, never to your team's server.",
+          "A product's projects show together once you've run it in each of them.",
           <>
-            The UI is built into the binary when it&rsquo;s built from a checkout after <code>make ui-build</code>, and in the Docker image (see{" "}
-            <Link href="#self-host">Run your own server</Link>). A binary from <code>go install</code> doesn&rsquo;t have it.
+            Code is read from the repository&rsquo;s host at <code>HEAD</code>, not from your working tree, so lines can be off by what&rsquo;s changed since.
           </>,
         ]}
       />

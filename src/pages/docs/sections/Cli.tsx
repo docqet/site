@@ -19,10 +19,10 @@ const COMMANDS: [string, string, string][] = [
   ["rubric", "What each stability level expects", "docqet rubric --for capability:room-booking --to ga"],
   ["rename", "Change an ID everywhere in the project, and say so in history", "docqet rename capability:early-arrival capability:early-check-in"],
   ["diff", "What changed in Docqet between two points", "docqet diff origin/main"],
+  ["preview", "Show the working tree on a server running on this machine", "docqet preview"],
   ["apply", "Send the main branch's new commits to the server", "docqet apply --dry-run"],
   ["serve", "Run the Docqet server", "docqet serve --port 8080 --database data/docqet.db"],
   ["migrate", "Bring the server's database up to this version's schema", "docqet migrate --database data/docqet.db"],
-  ["ui", "Show the UI over the working tree, on this machine", "docqet ui"],
   ["completion", "Print a script that completes commands and flags in bash, zsh, fish or PowerShell", "source <(docqet completion bash)"],
 ];
 
