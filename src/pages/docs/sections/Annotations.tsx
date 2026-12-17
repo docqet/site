@@ -1,6 +1,6 @@
 /*
  * Condensed from Docqet's kit/skills/docqet-docs-maintain/annotations.md and
- * docqet/concepts/problem.md. The examples are from
+ * docqet/concepts/finding.md. The examples are from
  * examples/hotel-bookings.
  */
 import { CodeBlock } from "../../../components/CodeBlock";
@@ -47,7 +47,7 @@ export function Annotations({ id, title }: SectionProps) {
       lead="A comment in code, tests or config that ties a place in the repository to Docqet, in whatever comment syntax the file uses."
       more={[
         { label: "Annotations", path: "kit/skills/docqet-docs-maintain/annotations.md" },
-        { label: "Problem", path: "docqet/concepts/problem.md" },
+        { label: "Finding", path: "docqet/concepts/finding.md" },
       ]}
     >
       <CodeBlock code={SYNTAX} highlight={ANNOTATION} />
