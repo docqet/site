@@ -1,5 +1,5 @@
 /*
- * Condensed from Docqet's kit/skills/docqet/annotations.md and
+ * Condensed from Docqet's kit/skills/docqet-docs-maintain/annotations.md and
  * docqet/domains/authoring/concepts/problem.md. The examples are from
  * examples/hotel-bookings.
  */
@@ -46,7 +46,7 @@ export function Annotations({ id, title }: SectionProps) {
       title={title}
       lead="A comment in code, tests or config that ties a place in the repository to Docqet, in whatever comment syntax the file uses."
       more={[
-        { label: "Annotations", path: "kit/skills/docqet/annotations.md" },
+        { label: "Annotations", path: "kit/skills/docqet-docs-maintain/annotations.md" },
         { label: "Problem", path: "docqet/domains/authoring/concepts/problem.md" },
       ]}
     >

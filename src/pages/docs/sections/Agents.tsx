@@ -1,6 +1,6 @@
 /*
  * Condensed from Docqet's kit/README.md, kit/AGENTS.md,
- * kit/skills/docqet/SKILL.md and kit/skills/docqet/adopting.md.
+ * kit/skills/docqet-docs-maintain/SKILL.md and kit/skills/docqet-project-adopt/SKILL.md.
  */
 import { CodeBlock } from "../../../components/CodeBlock";
 import { TwoWays } from "../../../components/graphics/TwoWays";
@@ -26,21 +26,21 @@ export function Agents({ id, title }: SectionProps) {
       more={[
         { label: "Agent kit", path: "kit/README.md" },
         { label: "AGENTS.md", path: "kit/AGENTS.md" },
-        { label: "The skill", path: "kit/skills/docqet/SKILL.md" },
-        { label: "Adopting", path: "kit/skills/docqet/adopting.md" },
+        { label: "The everyday skill", path: "kit/skills/docqet-docs-maintain/SKILL.md" },
+        { label: "Adopting", path: "kit/skills/docqet-project-adopt/SKILL.md" },
       ]}
     >
       <P>
-        It&rsquo;s plain Markdown: a short block in <code>AGENTS.md</code> that agents load in every session, and a <code>docqet</code> skill they load when the
-        work calls for it. It&rsquo;s built into <code>docqet</code>, so each release carries the kit written for its commands.
+        It&rsquo;s plain Markdown: a short block in <code>AGENTS.md</code> that agents load in every session, and skills they load when the work calls for them.
+        It&rsquo;s built into <code>docqet</code>, so each release carries the kit written for its commands.
       </P>
       <CodeBlock code={INSTALL} copy />
       <DocTable
         label="What docqet kit install writes"
         head={["Written", "When", "What for"]}
         rows={[
-          [<code>.agents/skills/docqet/</code>, "For any agent but Claude Code", "The skill"],
-          [<code>.claude/skills/docqet/</code>, "For Claude Code", "The skill"],
+          [<code>.agents/skills/docqet-*/</code>, "For any agent but Claude Code", "The skills"],
+          [<code>.claude/skills/docqet-*/</code>, "For Claude Code", "The skills"],
           [<code>AGENTS.md</code>, "For any agent but Claude Code", "The kit's block, between its markers. The rest of the file is yours"],
           [
             <code>CLAUDE.md</code>,

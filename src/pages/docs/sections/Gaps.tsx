@@ -1,4 +1,4 @@
-/* Condensed from Docqet's kit/skills/docqet/gaps-and-decisions.md, with room booking from examples/hotel-bookings. */
+/* Condensed from Docqet's kit/skills/docqet-docs-maintain/gaps-and-decisions.md, with room booking from examples/hotel-bookings. */
 import { CodeBlock } from "../../../components/CodeBlock";
 import { DocSection, Points, SubHeading } from "../components/DocSection";
 import type { SectionProps } from "../toc";
@@ -38,7 +38,7 @@ export function Gaps({ id, title }: SectionProps) {
       id={id}
       title={title}
       lead="Where intention and reality differ. Each is written in the frontmatter of the one doc it's about."
-      more={[{ label: "Gaps, tradeoffs and decisions", path: "kit/skills/docqet/gaps-and-decisions.md" }]}
+      more={[{ label: "Gaps, tradeoffs and decisions", path: "kit/skills/docqet-docs-maintain/gaps-and-decisions.md" }]}
     >
       <DocTable
         label="Gaps, tradeoffs and decisions"

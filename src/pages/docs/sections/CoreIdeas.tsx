@@ -1,7 +1,7 @@
 /*
  * Condensed from Docqet's docqet/domains/authoring/domain.md,
  * docqet/domains/authoring/concepts/declared-and-derived.md and
- * kit/skills/docqet/SKILL.md ("Where things are").
+ * kit/skills/docqet-docs-maintain/SKILL.md ("Where things are").
  */
 import { CodeBlock } from "../../../components/CodeBlock";
 import { IntentLoop } from "../../../components/graphics/IntentLoop";
@@ -32,7 +32,7 @@ export function CoreIdeas({ id, title }: SectionProps) {
       more={[
         { label: "The Authoring domain", path: "docqet/domains/authoring/domain.md" },
         { label: "Declared and derived", path: "docqet/domains/authoring/concepts/declared-and-derived.md" },
-        { label: "The kit's skill", path: "kit/skills/docqet/SKILL.md" },
+        { label: "The kit's skill", path: "kit/skills/docqet-docs-maintain/SKILL.md" },
       ]}
     >
       <DocTable

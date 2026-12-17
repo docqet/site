@@ -1,5 +1,5 @@
 /*
- * Condensed from Docqet's kit/skills/docqet/stability.md,
+ * Condensed from Docqet's kit/skills/docqet-docs-maintain/stability.md,
  * docqet/domains/authoring/concepts/stability-level.md and
  * docqet/domains/authoring/concepts/rubric.md.
  */
@@ -63,7 +63,7 @@ export function Stability({ id, title }: SectionProps) {
       title={title}
       lead="Every capability that's been started is at a level. It says how much people can depend on it right now, not how good it is."
       more={[
-        { label: "Stability", path: "kit/skills/docqet/stability.md" },
+        { label: "Stability", path: "kit/skills/docqet-docs-maintain/stability.md" },
         { label: "Stability level", path: "docqet/domains/authoring/concepts/stability-level.md" },
         { label: "Stability rubric", path: "docqet/domains/authoring/concepts/rubric.md" },
       ]}
