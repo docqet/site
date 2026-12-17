@@ -1,6 +1,6 @@
 /*
- * Condensed from Docqet's cmd/docqet/README.md ("Commands at a glance" and
- * "Conventions") and internal/commands/root.go, listing only the commands that
+ * Condensed from Docqet's api/cmd/docqet/README.md ("Commands at a glance" and
+ * "Conventions") and api/internal/commands/root.go, listing only the commands that
  * are built, with flags checked against `docqet <command> --help`.
  */
 import Box from "@mui/material/Box";
@@ -37,8 +37,8 @@ export function Cli({ id, title }: SectionProps) {
         </>
       }
       more={[
-        { label: "The docqet command", path: "cmd/docqet/README.md" },
-        { label: "Conventions", path: "cmd/docqet/README.md#conventions" },
+        { label: "The docqet command", path: "api/cmd/docqet/README.md" },
+        { label: "Conventions", path: "api/cmd/docqet/README.md#conventions" },
       ]}
     >
       <DocTable

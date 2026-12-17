@@ -1,6 +1,6 @@
 /*
  * Condensed from Docqet's docqet/domains/authoring/concepts/project.md, with
- * server from cmd/docqet/README.md ("Signing in") and docs/developing.md.
+ * server from api/cmd/docqet/README.md ("Signing in") and docs/developing.md.
  */
 import { CodeBlock } from "../../../components/CodeBlock";
 import { DocSection, P, Points, SubHeading } from "../components/DocSection";

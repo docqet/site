@@ -7,7 +7,7 @@ import { links } from "../../../components/links";
 import { Section } from "./Section";
 
 /* From Docqet's README.md. The docker command is split in two to fit the panel. */
-const INSTALL = `go install github.com/docqet/docqet/cmd/docqet@latest
+const INSTALL = `go install github.com/docqet/docqet/api/cmd/docqet@latest
 
 docqet init --id my-app --name "My App"   # writes docqet.yaml
 docqet kit install                        # optional: the agent kit

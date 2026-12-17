@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 import { links } from "../../../components/links";
 import { Section } from "./Section";
 
-/* From Docqet's LICENSE, docs/parts.md and cmd/docqet/README.md. */
+/* From Docqet's LICENSE, docs/parts.md and api/cmd/docqet/README.md. */
 const POINTS: { Icon: typeof GavelOutlinedIcon; title: string; body: ReactNode }[] = [
   {
     Icon: GavelOutlinedIcon,

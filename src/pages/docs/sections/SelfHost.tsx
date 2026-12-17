@@ -1,5 +1,5 @@
 /*
- * Condensed from Docqet's docs/parts.md, cmd/docqet/README.md (docqet apply
+ * Condensed from Docqet's docs/parts.md, api/cmd/docqet/README.md (docqet apply
  * and docqet serve), docs/developing.md ("Configuration"), compose.yml, the
  * Dockerfile and .github/workflows/publish.yml, which publishes the image.
  */
@@ -46,8 +46,8 @@ export function SelfHost({ id, title }: SectionProps) {
       lead="Docqet is open source, so you run the server yourself. It brings a product's projects together and shows them to everyone with a stake in the software."
       more={[
         { label: "Docqet's parts", path: "docs/parts.md" },
-        { label: "docqet serve", path: "cmd/docqet/README.md#docqet-serve" },
-        { label: "docqet apply", path: "cmd/docqet/README.md#docqet-apply" },
+        { label: "docqet serve", path: "api/cmd/docqet/README.md#docqet-serve" },
+        { label: "docqet apply", path: "api/cmd/docqet/README.md#docqet-apply" },
         { label: "Configuration", path: "docs/developing.md#configuration" },
         { label: "compose.yml", path: "compose.yml" },
       ]}

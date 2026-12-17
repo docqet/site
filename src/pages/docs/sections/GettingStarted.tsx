@@ -4,7 +4,7 @@ import { CodeBlock } from "../../../components/CodeBlock";
 import { DocSection, P, Points, SubHeading } from "../components/DocSection";
 import type { SectionProps } from "../toc";
 
-const INSTALL = `go install github.com/docqet/docqet/cmd/docqet@latest`;
+const INSTALL = `go install github.com/docqet/docqet/api/cmd/docqet@latest`;
 
 const DQT = `ln -sf docqet "$(go env GOPATH)/bin/dqt"   # or $(go env GOBIN), if it's set`;
 

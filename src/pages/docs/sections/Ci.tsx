@@ -1,6 +1,6 @@
 /*
  * Condensed from Docqet's docs/installing.md ("In CI") and
- * cmd/docqet/README.md (docqet rename, Trailers, and "An engineer's pre-commit
+ * api/cmd/docqet/README.md (docqet rename, Trailers, and "An engineer's pre-commit
  * hook").
  */
 import { CodeBlock } from "../../../components/CodeBlock";
@@ -8,7 +8,7 @@ import { OnePullRequest } from "../../../components/graphics/OnePullRequest";
 import { DocSection, P, Points, SubHeading } from "../components/DocSection";
 import type { SectionProps } from "../toc";
 
-const CI = `go install github.com/docqet/docqet/cmd/docqet@latest
+const CI = `go install github.com/docqet/docqet/api/cmd/docqet@latest
 docqet check --changed --base "origin/$BASE_BRANCH" --commits "origin/$BASE_BRANCH..HEAD"
 docqet kit check     # the kit committed is the one this docqet carries`;
 
@@ -27,7 +27,7 @@ export function Ci({ id, title }: SectionProps) {
       lead="The docs change in the same pull request as the code, and CI checks that they still hold together."
       more={[
         { label: "Installing: in CI", path: "docs/installing.md#in-ci" },
-        { label: "The docqet command", path: "cmd/docqet/README.md#docqet-rename" },
+        { label: "The docqet command", path: "api/cmd/docqet/README.md#docqet-rename" },
         { label: "Trailer", path: "docqet/domains/authoring/concepts/trailer.md" },
       ]}
     >

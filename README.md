@@ -51,7 +51,7 @@ throwaway database:
 
 ```sh
 (cd ui && npm ci && npm run build)
-go build -o /tmp/docqet ./cmd/docqet
+go build -o /tmp/docqet ./api/cmd/docqet
 DATABASE_PATH=/tmp/docqet.db /tmp/docqet migrate
 DATABASE_PATH=/tmp/docqet.db /tmp/docqet serve &      # localhost:8080
 sha=$(git rev-parse HEAD); at=$(git show -s --format=%cI HEAD)

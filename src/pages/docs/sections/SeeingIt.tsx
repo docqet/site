@@ -1,6 +1,6 @@
 /*
  * Condensed from Docqet's ui/README.md, with previewing from
- * docs/installing.md ("See it in your browser") and cmd/docqet/README.md
+ * docs/installing.md ("See it in your browser") and api/cmd/docqet/README.md
  * (docqet preview).
  */
 import Link from "@mui/material/Link";
@@ -38,7 +38,7 @@ export function SeeingIt({ id, title }: SectionProps) {
       more={[
         { label: "UI", path: "ui/README.md" },
         { label: "Installing: see it in your browser", path: "docs/installing.md#see-it-in-your-browser" },
-        { label: "docqet preview", path: "cmd/docqet/README.md#docqet-preview" },
+        { label: "docqet preview", path: "api/cmd/docqet/README.md#docqet-preview" },
       ]}
     >
       <P>
