@@ -1,6 +1,6 @@
 /*
  * Condensed from Docqet's kit/skills/docqet-docs-maintain/docs.md and the concept docs in
- * docqet/domains/authoring/concepts/. The example is
+ * docqet/concepts/. The example is
  * examples/hotel-bookings/docqet/domains/guest-stays/capabilities/room-booking.md.
  */
 import { CodeBlock } from "../../../components/CodeBlock";
@@ -81,8 +81,8 @@ export function DocTypes({ id, title }: SectionProps) {
       }
       more={[
         { label: "Writing Docqet docs", path: "kit/skills/docqet-docs-maintain/docs.md" },
-        { label: "Doc", path: "docqet/domains/authoring/concepts/doc.md" },
-        { label: "The concepts", path: "docqet/domains/authoring/domain.md" },
+        { label: "Doc", path: "docqet/concepts/doc.md" },
+        { label: "The concepts", path: "docqet/README.md#the-format-is-defined-here" },
       ]}
     >
       <DocTable

@@ -1,6 +1,6 @@
 /*
- * Condensed from Docqet's docqet/domains/authoring/domain.md,
- * docqet/domains/authoring/concepts/declared-and-derived.md and
+ * Condensed from Docqet's docqet/areas/intent-as-code.md,
+ * docqet/concepts/declared-and-derived.md and
  * kit/skills/docqet-docs-maintain/SKILL.md ("Where things are").
  */
 import { CodeBlock } from "../../../components/CodeBlock";
@@ -30,8 +30,8 @@ export function CoreIdeas({ id, title }: SectionProps) {
       title={title}
       lead="Everything in Docqet is either declared by people, or derived from what they declared."
       more={[
-        { label: "The Authoring domain", path: "docqet/domains/authoring/domain.md" },
-        { label: "Declared and derived", path: "docqet/domains/authoring/concepts/declared-and-derived.md" },
+        { label: "Intent as code", path: "docqet/areas/intent-as-code.md" },
+        { label: "Declared and derived", path: "docqet/concepts/declared-and-derived.md" },
         { label: "The kit's skill", path: "kit/skills/docqet-docs-maintain/SKILL.md" },
       ]}
     >

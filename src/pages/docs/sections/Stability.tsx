@@ -1,7 +1,7 @@
 /*
  * Condensed from Docqet's kit/skills/docqet-docs-maintain/stability.md,
- * docqet/domains/authoring/concepts/stability-level.md and
- * docqet/domains/authoring/concepts/rubric.md.
+ * docqet/concepts/stability-level.md and
+ * docqet/concepts/rubric.md.
  */
 import Box from "@mui/material/Box";
 import Chip from "@mui/material/Chip";
@@ -64,8 +64,8 @@ export function Stability({ id, title }: SectionProps) {
       lead="Every capability that's been started is at a level. It says how much people can depend on it right now, not how good it is."
       more={[
         { label: "Stability", path: "kit/skills/docqet-docs-maintain/stability.md" },
-        { label: "Stability level", path: "docqet/domains/authoring/concepts/stability-level.md" },
-        { label: "Stability rubric", path: "docqet/domains/authoring/concepts/rubric.md" },
+        { label: "Stability level", path: "docqet/concepts/stability-level.md" },
+        { label: "Stability rubric", path: "docqet/concepts/rubric.md" },
       ]}
     >
       <DocTable

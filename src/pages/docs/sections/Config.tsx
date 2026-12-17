@@ -1,5 +1,5 @@
 /*
- * Condensed from Docqet's docqet/domains/authoring/concepts/project.md, with
+ * Condensed from Docqet's docqet/concepts/project.md, with
  * server from api/cmd/docqet/README.md ("Signing in") and docs/developing.md.
  */
 import { CodeBlock } from "../../../components/CodeBlock";
@@ -28,7 +28,7 @@ export function Config({ id, title }: SectionProps) {
           A folder is a Docqet project when it has a <code>docqet.yaml</code>. A repository can have one at its root, or one in each package&rsquo;s folder.
         </>
       }
-      more={[{ label: "Project", path: "docqet/domains/authoring/concepts/project.md" }]}
+      more={[{ label: "Project", path: "docqet/concepts/project.md" }]}
     >
       <CodeBlock title="docqet.yaml" code={YAML} />
       <DocTable

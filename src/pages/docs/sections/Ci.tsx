@@ -27,8 +27,8 @@ export function Ci({ id, title }: SectionProps) {
       lead="The docs change in the same pull request as the code, and CI checks that they still hold together."
       more={[
         { label: "Installing: in CI", path: "docs/installing.md#in-ci" },
-        { label: "The docqet command", path: "api/cmd/docqet/README.md#docqet-rename" },
-        { label: "Trailer", path: "docqet/domains/authoring/concepts/trailer.md" },
+        { label: "The docqet command: in CI", path: "api/cmd/docqet/README.md#ci-on-any-host" },
+        { label: "Trailer", path: "docqet/concepts/trailer.md" },
       ]}
     >
       <OnePullRequest />
